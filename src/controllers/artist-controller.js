@@ -1,8 +1,8 @@
 import { getAllArtists } from '../models/artist-model.js';
 
-export async function listArtists(request, response) {
+export async function listArtists(request, response, country) {
     try {
-        const artists = await getAllArtists();
+        const artists = await getAllArtists(country);
 
         response.writeHead(200, {
             'Content-Type': 'application/json; charset=utf-8'
