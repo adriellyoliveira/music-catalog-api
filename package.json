@@ -2,23 +2,31 @@
   "name": "music-catalog-api",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/adriellyoliveira/music-catalog-api.git"
   },
-  "keywords": [],
+  "keywords": [
+    "nodejs",
+    "mysql",
+    "rest-api",
+    "music-catalog"
+  ],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/adriellyoliveira/music-catalog-api/issues"
   },
-  "homepage": "https://github.com/adriellyoliveira/music-catalog-api#readme"
+  "homepage": "https://github.com/adriellyoliveira/music-catalog-api#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.26.1"
+  }
 }
