@@ -13,3 +13,12 @@ export async function getAllArtists(country) {
 
     return artists;
 }
+
+export async function getArtistById(id) {
+    const [artists] = await db.query(
+        'SELECT * FROM artists WHERE id = ?',
+        [id]
+    );
+
+    return artists[0];
+}

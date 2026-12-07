@@ -1,4 +1,4 @@
-import { listArtists } from '../controllers/artist-controller.js';
+import { listArtists, showArtist } from '../controllers/artist-controller.js';
 
 export function artistRoutes(request, response) {
     const { method } = request;
@@ -8,6 +8,13 @@ export function artistRoutes(request, response) {
 
     if (method === 'GET' && pathname === '/artists') {
         listArtists(request, response, country);
+        return true;
+    }
+
+    if (method === 'GET' && /^\/artists\/\d+$/.test(pathname)) {
+        const id = Number(pathname.split('/')[2]);
+
+        showArtist(request, response, id);
         return true;
     }
 
