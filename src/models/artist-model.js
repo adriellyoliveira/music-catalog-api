@@ -22,3 +22,12 @@ export async function getArtistById(id) {
 
     return artists[0];
 }
+
+export async function createArtist(name, country, debutYear) {
+    const [result] = await db.query(
+        'INSERT INTO artists (name, country, debut_year) VALUES (?, ?, ?)',
+        [name, country, debutYear]
+    );
+
+    return result.insertId;
+}

@@ -1,4 +1,11 @@
-import { getAllArtists, getArtistById } from '../models/artist-model.js';
+import {
+    getAllArtists,
+    getArtistById,
+    createArtist
+} from '../models/artist-model.js';
+
+import { readBody } from '../utils/body.js';
+
 
 export async function listArtists(request, response, country) {
     try {
@@ -47,6 +54,34 @@ export async function showArtist(request, response, id) {
 
     } catch (error) {
         console.error('Error fetching artist:', error);
+
+        response.writeHead(500, {
+            'Content-Type': 'application/json; charset=utf-8'
+        });
+
+        response.end(JSON.stringify({
+            error: 'Internal server error'
+        }));
+    }
+}
+
+export async function storeArtist(request, response) {
+    try {
+        const body = await readBody(request);
+        const { name, country, debutYear } = JSON.parse(body);
+
+        const id = await createArtist(name, country, debutYear);
+
+        const artist = await getArtistById(id);
+
+        response.writeHead(201, {
+            'Content-Type': 'application/json; charset=utf-8'
+        });
+
+        response.end(JSON.stringify(artist));
+
+    } catch (error) {
+        console.error('Error creating artist:', error);
 
         response.writeHead(500, {
             'Content-Type': 'application/json; charset=utf-8'

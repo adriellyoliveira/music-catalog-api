@@ -1,4 +1,8 @@
-import { listArtists, showArtist } from '../controllers/artist-controller.js';
+import {
+    listArtists,
+    showArtist,
+    storeArtist
+} from '../controllers/artist-controller.js';
 
 export function artistRoutes(request, response) {
     const { method } = request;
@@ -15,6 +19,11 @@ export function artistRoutes(request, response) {
         const id = Number(pathname.split('/')[2]);
 
         showArtist(request, response, id);
+        return true;
+    }
+
+    if (method === 'POST' && pathname === '/artists') {
+        storeArtist(request, response);
         return true;
     }
 
