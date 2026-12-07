@@ -1,0 +1,65 @@
+CREATE DATABASE IF NOT EXISTS music_catalog
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE music_catalog;
+
+CREATE TABLE artists (
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(100) NOT NULL,
+country VARCHAR(100),
+debut_year SMALLINT UNSIGNED
+);
+
+CREATE TABLE albums (
+id INT AUTO_INCREMENT PRIMARY KEY,
+title VARCHAR(150) NOT NULL,
+release_date DATE NOT NULL,
+album_type VARCHAR(20) NOT NULL DEFAULT 'album',
+artist_id INT NOT NULL,
+
+CONSTRAINT fk_albums_artist
+FOREIGN KEY (artist_id)
+REFERENCES artists(id)
+ON DELETE CASCADE,
+
+CONSTRAINT uq_albums_artist_title
+UNIQUE (artist_id, title)
+);
+
+CREATE TABLE songs (
+id INT AUTO_INCREMENT PRIMARY KEY,
+title VARCHAR(150) NOT NULL,
+duration_seconds INT UNSIGNED NOT NULL,
+track_number SMALLINT UNSIGNED NOT NULL,
+album_id INT NOT NULL,
+
+CONSTRAINT fk_songs_album
+FOREIGN KEY (album_id)
+REFERENCES albums(id)
+ON DELETE CASCADE,
+
+CONSTRAINT uq_songs_album_track
+UNIQUE (album_id, track_number)
+);
+
+CREATE TABLE users (
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(100) NOT NULL,
+email VARCHAR(150) NOT NULL UNIQUE,
+password_hash VARCHAR(255) NOT NULL,
+role VARCHAR(20) NOT NULL DEFAULT 'user'
+);
+
+CREATE TABLE sessions (
+id INT AUTO_INCREMENT PRIMARY KEY,
+token_hash CHAR(64) NOT NULL UNIQUE,
+expires_at DATETIME NOT NULL,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+user_id INT NOT NULL,
+
+CONSTRAINT fk_sessions_user
+FOREIGN KEY (user_id)
+REFERENCES users(id)
+ON DELETE CASCADE
+);
