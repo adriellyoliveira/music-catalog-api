@@ -2,7 +2,8 @@ import {
     listArtists,
     showArtist,
     storeArtist,
-    editArtist
+    editArtist,
+    removeArtist
 } from '../controllers/artist-controller.js';
 
 export function artistRoutes(request, response) {
@@ -32,6 +33,13 @@ export function artistRoutes(request, response) {
         const id = Number(pathname.split('/')[2]);
 
         editArtist(request, response, id);
+        return true;
+    }
+
+    if (method === 'DELETE' && /^\/artists\/\d+$/.test(pathname)) {
+        const id = Number(pathname.split('/')[2]);
+
+        removeArtist(request, response, id);
         return true;
     }
 

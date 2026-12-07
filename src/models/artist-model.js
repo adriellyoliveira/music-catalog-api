@@ -14,6 +14,7 @@ export async function getAllArtists(country) {
     return artists;
 }
 
+
 export async function getArtistById(id) {
     const [artists] = await db.query(
         'SELECT * FROM artists WHERE id = ?',
@@ -22,6 +23,7 @@ export async function getArtistById(id) {
 
     return artists[0];
 }
+
 
 export async function createArtist(name, country, debutYear) {
     const [result] = await db.query(
@@ -32,10 +34,21 @@ export async function createArtist(name, country, debutYear) {
     return result.insertId;
 }
 
+
 export async function updateArtist(id, name, country, debutYear) {
     const [result] = await db.query(
         'UPDATE artists SET name = ?, country = ?, debut_year = ? WHERE id = ?',
         [name, country, debutYear, id]
+    );
+
+    return result.affectedRows;
+}
+
+
+export async function deleteArtist(id) {
+    const [result] = await db.query(
+        'DELETE FROM artists WHERE id = ?',
+        [id]
     );
 
     return result.affectedRows;

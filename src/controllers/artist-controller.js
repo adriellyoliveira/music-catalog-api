@@ -2,7 +2,8 @@ import {
     getAllArtists,
     getArtistById,
     createArtist,
-    updateArtist
+    updateArtist,
+    deleteArtist
 } from '../models/artist-model.js';
 
 import { readBody } from '../utils/body.js';
@@ -131,6 +132,44 @@ export async function editArtist(request, response, id) {
 
     } catch (error) {
         console.error('Error updating artist:', error);
+
+        response.writeHead(500, {
+            'Content-Type': 'application/json; charset=utf-8'
+        });
+
+        response.end(JSON.stringify({
+            error: 'Internal server error'
+        }));
+    }
+}
+
+
+export async function removeArtist(request, response, id) {
+    try {
+        const affectedRows = await deleteArtist(id);
+
+        if (affectedRows === 0) {
+            response.writeHead(404, {
+                'Content-Type': 'application/json; charset=utf-8'
+            });
+
+            response.end(JSON.stringify({
+                error: 'Artist not found'
+            }));
+
+            return;
+        }
+
+        response.writeHead(200, {
+            'Content-Type': 'application/json; charset=utf-8'
+        });
+
+        response.end(JSON.stringify({
+            message: 'Artist deleted successfully'
+        }));
+
+    } catch (error) {
+        console.error('Error deleting artist:', error);
 
         response.writeHead(500, {
             'Content-Type': 'application/json; charset=utf-8'
