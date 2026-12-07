@@ -1,7 +1,8 @@
 import {
     listArtists,
     showArtist,
-    storeArtist
+    storeArtist,
+    editArtist
 } from '../controllers/artist-controller.js';
 
 export function artistRoutes(request, response) {
@@ -24,6 +25,13 @@ export function artistRoutes(request, response) {
 
     if (method === 'POST' && pathname === '/artists') {
         storeArtist(request, response);
+        return true;
+    }
+
+    if (method === 'PUT' && /^\/artists\/\d+$/.test(pathname)) {
+        const id = Number(pathname.split('/')[2]);
+
+        editArtist(request, response, id);
         return true;
     }
 

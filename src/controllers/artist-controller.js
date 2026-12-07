@@ -1,7 +1,8 @@
 import {
     getAllArtists,
     getArtistById,
-    createArtist
+    createArtist,
+    updateArtist
 } from '../models/artist-model.js';
 
 import { readBody } from '../utils/body.js';
@@ -29,6 +30,7 @@ export async function listArtists(request, response, country) {
         }));
     }
 }
+
 
 export async function showArtist(request, response, id) {
     try {
@@ -65,6 +67,7 @@ export async function showArtist(request, response, id) {
     }
 }
 
+
 export async function storeArtist(request, response) {
     try {
         const body = await readBody(request);
@@ -82,6 +85,52 @@ export async function storeArtist(request, response) {
 
     } catch (error) {
         console.error('Error creating artist:', error);
+
+        response.writeHead(500, {
+            'Content-Type': 'application/json; charset=utf-8'
+        });
+
+        response.end(JSON.stringify({
+            error: 'Internal server error'
+        }));
+    }
+}
+
+
+export async function editArtist(request, response, id) {
+    try {
+        const body = await readBody(request);
+        const { name, country, debutYear } = JSON.parse(body);
+
+        const affectedRows = await updateArtist(
+            id,
+            name,
+            country,
+            debutYear
+        );
+
+        if (affectedRows === 0) {
+            response.writeHead(404, {
+                'Content-Type': 'application/json; charset=utf-8'
+            });
+
+            response.end(JSON.stringify({
+                error: 'Artist not found'
+            }));
+
+            return;
+        }
+
+        const artist = await getArtistById(id);
+
+        response.writeHead(200, {
+            'Content-Type': 'application/json; charset=utf-8'
+        });
+
+        response.end(JSON.stringify(artist));
+
+    } catch (error) {
+        console.error('Error updating artist:', error);
 
         response.writeHead(500, {
             'Content-Type': 'application/json; charset=utf-8'

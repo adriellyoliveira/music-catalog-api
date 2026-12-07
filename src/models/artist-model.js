@@ -31,3 +31,12 @@ export async function createArtist(name, country, debutYear) {
 
     return result.insertId;
 }
+
+export async function updateArtist(id, name, country, debutYear) {
+    const [result] = await db.query(
+        'UPDATE artists SET name = ?, country = ?, debut_year = ? WHERE id = ?',
+        [name, country, debutYear, id]
+    );
+
+    return result.affectedRows;
+}
