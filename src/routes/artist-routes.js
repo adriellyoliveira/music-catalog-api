@@ -17,6 +17,7 @@ export function artistRoutes(request, response) {
         return true;
     }
 
+    
     if (method === 'GET' && /^\/artists\/\d+$/.test(pathname)) {
         const id = Number(pathname.split('/')[2]);
 
@@ -24,10 +25,12 @@ export function artistRoutes(request, response) {
         return true;
     }
 
+
     if (method === 'POST' && pathname === '/artists') {
         storeArtist(request, response);
         return true;
     }
+
 
     if (method === 'PUT' && /^\/artists\/\d+$/.test(pathname)) {
         const id = Number(pathname.split('/')[2]);
@@ -36,10 +39,38 @@ export function artistRoutes(request, response) {
         return true;
     }
 
+
     if (method === 'DELETE' && /^\/artists\/\d+$/.test(pathname)) {
         const id = Number(pathname.split('/')[2]);
 
         removeArtist(request, response, id);
+        return true;
+    }
+
+
+    if (pathname === '/artists') {
+        response.writeHead(405, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Allow': 'GET, POST'
+        });
+
+        response.end(JSON.stringify({
+            error: 'Method not allowed'
+        }));
+
+        return true;
+    }
+
+    if (/^\/artists\/\d+$/.test(pathname)) {
+        response.writeHead(405, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Allow': 'GET, PUT, DELETE'
+        });
+
+        response.end(JSON.stringify({
+            error: 'Method not allowed'
+        }));
+
         return true;
     }
 
