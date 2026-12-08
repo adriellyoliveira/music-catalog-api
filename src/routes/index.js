@@ -2,8 +2,8 @@ import { artistRoutes } from './artist-routes.js';
 import { albumRoutes } from './album-routes.js';
 import { authRoutes } from './auth-routes.js';
 
-export function router(request, response) {
-    const artistRouteFound = artistRoutes(request, response);
+export async function router(request, response) {
+    const artistRouteFound = await artistRoutes(request, response);
 
     if (artistRouteFound) {
         return;

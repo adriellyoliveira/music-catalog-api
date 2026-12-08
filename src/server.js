@@ -4,11 +4,11 @@ import { router } from './routes/index.js';
 
 const port = process.env.PORT || 3000;
 
-const server = http.createServer((request, response) => {
+const server = http.createServer(async (request, response) => {
     console.log(request.method, request.url);
 
     try {
-        router(request, response);
+        await router(request, response);
 
     } catch (error) {
         console.error('Unexpected server error:', error);

@@ -5,8 +5,13 @@ import {
     editArtist,
     removeArtist
 } from '../controllers/artist-controller.js';
+import {
+    authenticate,
+    authorizeAdmin
+} from '../middlewares/authenticate.js';
 
-export function artistRoutes(request, response) {
+
+export async function artistRoutes(request, response) {
     const { method } = request;
     const url = new URL(request.url, 'http://localhost');
     const pathname = url.pathname;
@@ -17,7 +22,7 @@ export function artistRoutes(request, response) {
         return true;
     }
 
-    
+
     if (method === 'GET' && /^\/artists\/\d+$/.test(pathname)) {
         const id = Number(pathname.split('/')[2]);
 
@@ -27,6 +32,16 @@ export function artistRoutes(request, response) {
 
 
     if (method === 'POST' && pathname === '/artists') {
+        const isAuthenticated = await authenticate(request, response);
+
+        if (!isAuthenticated) {
+            return true;
+        }
+
+        if (!authorizeAdmin(request, response)) {
+            return true;
+        }
+
         storeArtist(request, response);
         return true;
     }
