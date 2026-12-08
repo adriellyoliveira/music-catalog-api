@@ -1,0 +1,487 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "Music Catalog API",
+    "collectionId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+    "dateExported": "2026-12-08T22:07:59.092Z",
+    "version": "1.4",
+    "folders": [
+        {
+            "_id": "8feed494-6685-4e6a-b379-ff849cca6468",
+            "name": "Artists",
+            "containerId": "",
+            "created": "2026-12-08T20:34:27.260Z",
+            "sortNum": 10000
+        },
+        {
+            "_id": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "Albums",
+            "containerId": "",
+            "created": "2026-12-08T20:34:35.892Z",
+            "sortNum": 20000
+        },
+        {
+            "_id": "679391e3-c115-433b-b477-f81f29a6c896",
+            "name": "Authentication",
+            "containerId": "",
+            "created": "2026-12-08T20:34:52.048Z",
+            "sortNum": 30000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "50f3b934-13f8-4d38-bfb8-0cfd48e0dfaf",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "8feed494-6685-4e6a-b379-ff849cca6468",
+            "name": "List Artists",
+            "url": "{{baseUrl}}/artists",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-12-08T20:36:29.146Z",
+            "modified": "2026-12-08T20:36:29.146Z",
+            "headers": []
+        },
+        {
+            "_id": "8bfe442a-4b76-4b6d-adf9-d353d80c89a1",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "8feed494-6685-4e6a-b379-ff849cca6468",
+            "name": "Filter Artists by Country",
+            "url": "{{baseUrl}}/artists?country=South%20Korea",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-08T20:37:43.826Z",
+            "modified": "2026-12-08T20:37:43.826Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "country",
+                    "value": "South%20Korea",
+                    "isPath": false
+                }
+            ]
+        },
+        {
+            "_id": "8343935a-9b2c-429e-8f9f-7f521f7ecdc6",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "8feed494-6685-4e6a-b379-ff849cca6468",
+            "name": "Get Artist by Invalid ID",
+            "url": "{{baseUrl}}/artists/9999",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-08T20:40:47.303Z",
+            "modified": "2026-12-08T20:40:47.303Z",
+            "headers": []
+        },
+        {
+            "_id": "44d0d945-350a-4a9c-8bdd-d2d3881fdccc",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "8feed494-6685-4e6a-b379-ff849cca6468",
+            "name": "Create Artist",
+            "url": "{{baseUrl}}/artists",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-08T20:41:36.725Z",
+            "modified": "2026-12-08T20:41:36.725Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Collection Test Artist\",",
+                    "  \"country\": \"Brazil\",",
+                    "  \"debutYear\": 2024",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "e91571ba-c29c-42a8-a04f-4d61185af637",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "8feed494-6685-4e6a-b379-ff849cca6468",
+            "name": "Create Artist - Invalid Data",
+            "url": "{{baseUrl}}/artists",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-08T20:44:29.722Z",
+            "modified": "2026-12-08T20:44:29.722Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"\",",
+                    "  \"country\": \"\",",
+                    "  \"debutYear\": \"abc\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "9e9c59ef-5e10-4588-8df3-9f2fa3c3cced",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "8feed494-6685-4e6a-b379-ff849cca6468",
+            "name": "Update Artist",
+            "url": "{{baseUrl}}/artists/1",
+            "method": "PUT",
+            "sortNum": 70000,
+            "created": "2026-12-08T20:46:34.572Z",
+            "modified": "2026-12-08T20:46:34.572Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Updated Artist\",",
+                    "  \"country\": \"South Korea\",",
+                    "  \"debutYear\": 2020",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "17171b45-cc2d-47e9-a25d-7daa757f3162",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "8feed494-6685-4e6a-b379-ff849cca6468",
+            "name": "Update Artist - Not Found",
+            "url": "{{baseUrl}}/artists/9999",
+            "method": "PUT",
+            "sortNum": 80000,
+            "created": "2026-12-08T20:47:55.014Z",
+            "modified": "2026-12-08T20:47:55.014Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Unknown Artist\",",
+                    "  \"country\": \"Brazil\",",
+                    "  \"debutYear\": 2024",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "6f75c270-4d1c-4cd6-9041-51775d6574a0",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "8feed494-6685-4e6a-b379-ff849cca6468",
+            "name": "Delete Artist",
+            "url": "{{baseUrl}}/artists/11",
+            "method": "DELETE",
+            "sortNum": 90000,
+            "created": "2026-12-08T20:48:40.984Z",
+            "modified": "2026-12-08T20:48:40.984Z",
+            "headers": []
+        },
+        {
+            "_id": "73c317ce-6946-4b86-b6db-aadd76fdc54e",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "8feed494-6685-4e6a-b379-ff849cca6468",
+            "name": "Unsupported Method",
+            "url": "{{baseUrl}}/artists",
+            "method": "PATCH",
+            "sortNum": 100000,
+            "created": "2026-12-08T20:49:54.658Z",
+            "modified": "2026-12-08T20:49:54.659Z",
+            "headers": []
+        },
+        {
+            "_id": "e536051f-ca45-4ae7-b23b-a2f0fdadd901",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "List Albums",
+            "url": "{{baseUrl}}/albums",
+            "method": "GET",
+            "sortNum": 110000,
+            "created": "2026-12-08T20:54:44.145Z",
+            "modified": "2026-12-08T20:54:44.145Z",
+            "headers": []
+        },
+        {
+            "_id": "b0844b8e-5955-4ad0-98eb-52c27923077e",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "Get Album by ID",
+            "url": "{{baseUrl}}/albums/3",
+            "method": "GET",
+            "sortNum": 120000,
+            "created": "2026-12-08T20:55:22.533Z",
+            "modified": "2026-12-08T20:55:22.533Z",
+            "headers": []
+        },
+        {
+            "_id": "0bfaa983-4af0-4441-a6f5-3d9ee24beb6b",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "Get Album by Invalid ID",
+            "url": "{{baseUrl}}/albums/9999",
+            "method": "GET",
+            "sortNum": 130000,
+            "created": "2026-12-08T20:55:55.347Z",
+            "modified": "2026-12-08T20:55:55.347Z",
+            "headers": []
+        },
+        {
+            "_id": "0484071e-bf23-4cc8-9281-587aeec7b2bd",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "Create Album",
+            "url": "{{baseUrl}}/albums",
+            "method": "POST",
+            "sortNum": 140000,
+            "created": "2026-12-08T20:56:31.280Z",
+            "modified": "2026-12-08T20:56:31.281Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"Collection Test Album\",",
+                    "  \"releaseDate\": \"2024-05-20\",",
+                    "  \"albumType\": \"Single\",",
+                    "  \"artistId\": 1",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "60a9f850-2c6b-4a7a-8580-c1c807edab8a",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "Create Album - Invalid Data",
+            "url": "{{baseUrl}}/albums",
+            "method": "POST",
+            "sortNum": 150000,
+            "created": "2026-12-08T20:58:19.732Z",
+            "modified": "2026-12-08T20:58:19.732Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"\",",
+                    "  \"releaseDate\": \"data-invalida\",",
+                    "  \"albumType\": \"\",",
+                    "  \"artistId\": 9999",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "39223ed0-0250-46de-ae15-1c47581a0e89",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "Update Album",
+            "url": "{{baseUrl}}/albums/3",
+            "method": "PUT",
+            "sortNum": 160000,
+            "created": "2026-12-08T20:59:25.790Z",
+            "modified": "2026-12-08T20:59:25.790Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"Updated Collection Album\",",
+                    "  \"releaseDate\": \"2024-06-15\",",
+                    "  \"albumType\": \"EP\",",
+                    "  \"artistId\": 1",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "8314cfc6-6e30-4d87-88cd-34d46d7dd4eb",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "Update Album - Not Found",
+            "url": "{{baseUrl}}/albums/9999",
+            "method": "PUT",
+            "sortNum": 170000,
+            "created": "2026-12-08T21:00:59.875Z",
+            "modified": "2026-12-08T21:00:59.875Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"Unknown Album\",",
+                    "  \"releaseDate\": \"2024-06-15\",",
+                    "  \"albumType\": \"EP\",",
+                    "  \"artistId\": 1",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "76836b85-d783-45bf-942d-b5e3f204b965",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "Delete Album",
+            "url": "{{baseUrl}}/albums/4",
+            "method": "DELETE",
+            "sortNum": 180000,
+            "created": "2026-12-08T21:01:49.533Z",
+            "modified": "2026-12-08T21:01:49.533Z",
+            "headers": []
+        },
+        {
+            "_id": "b33701ac-35fd-421a-a046-4a2e8f6141d6",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "Delete Album - Not Found",
+            "url": "{{baseUrl}}/albums/9999",
+            "method": "DELETE",
+            "sortNum": 190000,
+            "created": "2026-12-08T21:02:57.453Z",
+            "modified": "2026-12-08T21:02:57.453Z",
+            "headers": []
+        },
+        {
+            "_id": "41b874e7-841c-4339-b78f-9ae15dcd032e",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "Unsupported Method",
+            "url": "{{baseUrl}}/albums",
+            "method": "PATCH",
+            "sortNum": 200000,
+            "created": "2026-12-08T21:03:37.580Z",
+            "modified": "2026-12-08T21:03:37.580Z",
+            "headers": []
+        },
+        {
+            "_id": "8ea392c1-a777-408d-a591-681ff270743c",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
+            "name": "Unsupported Method by ID",
+            "url": "{{baseUrl}}/albums/2",
+            "method": "PATCH",
+            "sortNum": 210000,
+            "created": "2026-12-08T21:04:32.186Z",
+            "modified": "2026-12-08T21:04:32.186Z",
+            "headers": []
+        },
+        {
+            "_id": "8457d827-b6c0-4614-b5b4-623a758fc915",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "679391e3-c115-433b-b477-f81f29a6c896",
+            "name": "Register User",
+            "url": "{{baseUrl}}/auth/register",
+            "method": "POST",
+            "sortNum": 220000,
+            "created": "2026-12-08T21:05:58.362Z",
+            "modified": "2026-12-08T21:05:58.362Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Collection Test User\",",
+                    "  \"email\": \"collection.test@example.com\",",
+                    "  \"password\": \"TestPassword123\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "97d64b90-8edc-4ed4-9d35-91a0c3ad51f5",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "679391e3-c115-433b-b477-f81f29a6c896",
+            "name": "Login User",
+            "url": "{{baseUrl}}/auth/login",
+            "method": "POST",
+            "sortNum": 230000,
+            "created": "2026-12-08T21:06:49.999Z",
+            "modified": "2026-12-08T21:06:49.999Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"email\": \"collection.test@example.com\",",
+                    "  \"password\": \"TestPassword123\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "f76b97ca-1068-452e-9476-93691fba35fe",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "679391e3-c115-433b-b477-f81f29a6c896",
+            "name": "Logout User",
+            "url": "{{baseUrl}}/auth/logout",
+            "method": "POST",
+            "sortNum": 240000,
+            "created": "2026-12-08T21:09:30.132Z",
+            "modified": "2026-12-08T21:09:30.132Z",
+            "headers": []
+        },
+        {
+            "_id": "d8b54420-4d48-4256-9b29-560082a9c210",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "679391e3-c115-433b-b477-f81f29a6c896",
+            "name": "Protected Route - No Token",
+            "url": "{{baseUrl}}/artists",
+            "method": "POST",
+            "sortNum": 250000,
+            "created": "2026-12-08T21:10:09.584Z",
+            "modified": "2026-12-08T21:10:09.584Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Unauthorized Test Artist\",",
+                    "  \"country\": \"Brazil\",",
+                    "  \"debutYear\": 2024",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "bccf2aac-c5fa-49a9-9f02-b8b558d36f2b",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "679391e3-c115-433b-b477-f81f29a6c896",
+            "name": "Protected Route - Insufficient Permission",
+            "url": "{{baseUrl}}/artists",
+            "method": "POST",
+            "sortNum": 270000,
+            "created": "2026-12-08T21:11:43.889Z",
+            "modified": "2026-12-08T21:11:43.889Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Forbidden Test Artist\",",
+                    "  \"country\": \"Brazil\",",
+                    "  \"debutYear\": 2024",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "cb79eb2b-2970-4115-beb3-16d68a2681e7",
+            "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
+            "containerId": "8feed494-6685-4e6a-b379-ff849cca6468",
+            "name": "Get Artist by ID",
+            "url": "{{baseUrl}}/artists/1",
+            "method": "GET",
+            "sortNum": 280000,
+            "created": "2026-12-08T21:56:06.860Z",
+            "modified": "2026-12-08T21:56:06.860Z",
+            "headers": []
+        }
+    ],
+    "ref": "ViaOqFsgRaBB-IU8YF9Nda4-pOq0fKFErV-wBEusul6OeCHYjAU-6E0WBHWCSsiHevx8vIH0chJwJVqvs4appA"
+}
