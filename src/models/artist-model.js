@@ -28,7 +28,7 @@ export async function getArtistById(id) {
 export async function createArtist(name, country, debutYear) {
     const [result] = await db.query(
         'INSERT INTO artists (name, country, debut_year) VALUES (?, ?, ?)',
-        [name, country, debutYear]
+        [name, country ?? null, debutYear ?? null]
     );
 
     return result.insertId;
@@ -38,7 +38,7 @@ export async function createArtist(name, country, debutYear) {
 export async function updateArtist(id, name, country, debutYear) {
     const [result] = await db.query(
         'UPDATE artists SET name = ?, country = ?, debut_year = ? WHERE id = ?',
-        [name, country, debutYear, id]
+        [name, country ?? null, debutYear ?? null, id]
     );
 
     return result.affectedRows;
