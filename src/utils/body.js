@@ -15,3 +15,12 @@ export function readBody(request) {
         });
     });
 }
+
+
+export function parseBody(body) {
+    try {
+        return JSON.parse(body);
+    } catch {
+        return null;
+    }
+}

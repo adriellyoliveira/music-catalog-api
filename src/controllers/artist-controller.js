@@ -6,7 +6,8 @@ import {
     deleteArtist
 } from '../models/artist-model.js';
 
-import { readBody } from '../utils/body.js';
+import { readBody, parseBody } from '../utils/body.js';
+import { validateArtist } from '../validators/artist-validator.js';
 
 
 export async function listArtists(request, response, country) {
@@ -72,10 +73,37 @@ export async function showArtist(request, response, id) {
 export async function storeArtist(request, response) {
     try {
         const body = await readBody(request);
-        const { name, country, debutYear } = JSON.parse(body);
+        const data = parseBody(body);
+
+        if (!data) {
+            response.writeHead(400, {
+                'Content-Type': 'application/json; charset=utf-8'
+            });
+
+            response.end(JSON.stringify({
+                error: 'Invalid JSON body'
+            }));
+
+            return;
+        }
+
+        const { name, country, debutYear } = data;
+
+        const errors = validateArtist({ name, country, debutYear });
+
+        if (errors.length > 0) {
+            response.writeHead(400, {
+                'Content-Type': 'application/json; charset=utf-8'
+            });
+
+            response.end(JSON.stringify({
+                errors
+            }));
+
+            return;
+        }
 
         const id = await createArtist(name, country, debutYear);
-
         const artist = await getArtistById(id);
 
         response.writeHead(201, {
@@ -101,7 +129,35 @@ export async function storeArtist(request, response) {
 export async function editArtist(request, response, id) {
     try {
         const body = await readBody(request);
-        const { name, country, debutYear } = JSON.parse(body);
+        const data = parseBody(body);
+
+        if (!data) {
+            response.writeHead(400, {
+                'Content-Type': 'application/json; charset=utf-8'
+            });
+
+            response.end(JSON.stringify({
+                error: 'Invalid JSON body'
+            }));
+
+            return;
+        }
+
+        const { name, country, debutYear } = data;
+
+        const errors = validateArtist({ name, country, debutYear });
+
+        if (errors.length > 0) {
+            response.writeHead(400, {
+                'Content-Type': 'application/json; charset=utf-8'
+            });
+
+            response.end(JSON.stringify({
+                errors
+            }));
+
+            return;
+        }
 
         const affectedRows = await updateArtist(
             id,
