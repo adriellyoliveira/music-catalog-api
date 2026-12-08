@@ -22,6 +22,12 @@ export async function artistRoutes(request, response) {
         return true;
     }
 
+    if (method === 'GET' && /^\/artists\/\d+$/.test(pathname)) {
+        const id = Number(pathname.split('/')[2]);
+
+        showArtist(request, response, id);
+        return true;
+    }
 
     if (method === 'PUT' && /^\/artists\/\d+$/.test(pathname)) {
         const isAuthenticated = await authenticate(request, response);
@@ -52,14 +58,6 @@ export async function artistRoutes(request, response) {
         }
 
         storeArtist(request, response);
-        return true;
-    }
-
-
-    if (method === 'PUT' && /^\/artists\/\d+$/.test(pathname)) {
-        const id = Number(pathname.split('/')[2]);
-
-        editArtist(request, response, id);
         return true;
     }
 
