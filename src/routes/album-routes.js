@@ -5,11 +5,16 @@ import {
     editAlbum,
     removeAlbum
 } from '../controllers/album-controller.js';
+import {
+    authenticate,
+    authorizeAdmin
+} from '../middlewares/authenticate.js';
 
-export function albumRoutes(request, response) {
+export async function albumRoutes(request, response) {
     const { method } = request;
     const url = new URL(request.url, 'http://localhost');
     const pathname = url.pathname;
+    const albumId = pathname.match(/^\/albums\/(\d+)$/)?.[1];
 
     if (method === 'GET' && pathname === '/albums') {
         listAlbums(request, response);
@@ -23,19 +28,39 @@ export function albumRoutes(request, response) {
     }
 
     if (method === 'POST' && pathname === '/albums') {
+        const isAuthenticated = await authenticate(request, response);
+
+        if (!isAuthenticated) {
+            return true;
+        }
+
+        if (!authorizeAdmin(request, response)) {
+            return true;
+        }
+
         storeAlbum(request, response);
         return true;
     }
 
-    if (method === 'PUT' && /^\/albums\/\d+$/.test(pathname)) {
-        const id = Number(pathname.split('/')[2]);
-        editAlbum(request, response, id);
+    if (request.method === 'PUT' && albumId) {
+        const isAuthenticated = await authenticate(request, response);
+
+        if (!isAuthenticated) return true;
+
+        if (!authorizeAdmin(request, response)) return true;
+
+        editAlbum(request, response, albumId);
         return true;
     }
 
-    if (method === 'DELETE' && /^\/albums\/\d+$/.test(pathname)) {
-        const id = Number(pathname.split('/')[2]);
-        removeAlbum(request, response, id);
+    if (request.method === 'DELETE' && albumId) {
+        const isAuthenticated = await authenticate(request, response);
+
+        if (!isAuthenticated) return true;
+
+        if (!authorizeAdmin(request, response)) return true;
+
+        removeAlbum(request, response, albumId);
         return true;
     }
 

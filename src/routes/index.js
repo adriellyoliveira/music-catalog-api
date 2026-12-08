@@ -9,7 +9,7 @@ export async function router(request, response) {
         return;
     }
 
-    const albumRouteFound = albumRoutes(request, response);
+    const albumRouteFound = await albumRoutes(request, response);
 
     if (albumRouteFound) {
         return;
