@@ -5,10 +5,10 @@ export async function getAllAlbums() {
         SELECT
             albums.id,
             albums.title,
-            albums.release_date,
-            albums.album_type,
-            albums.artist_id,
-            artists.name AS artist_name
+            albums.release_date AS releaseDate,
+            albums.album_type AS albumType,
+            albums.artist_id AS artistId,
+            artists.name AS artistName
         FROM albums
         INNER JOIN artists
             ON albums.artist_id = artists.id
@@ -23,10 +23,10 @@ export async function getAlbumById(id) {
         SELECT
             albums.id,
             albums.title,
-            albums.release_date,
-            albums.album_type,
-            albums.artist_id,
-            artists.name AS artist_name
+            albums.release_date AS releaseDate,
+            albums.album_type AS albumType,
+            albums.artist_id AS artistId,
+            artists.name AS artistName
         FROM albums
         INNER JOIN artists
             ON albums.artist_id = artists.id

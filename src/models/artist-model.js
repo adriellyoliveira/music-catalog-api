@@ -1,7 +1,14 @@
 import db from '../config/db.js';
 
 export async function getAllArtists(country) {
-    let query = 'SELECT * FROM artists';
+    let query = `
+    SELECT
+        id,
+        name,
+        country,
+        debut_year AS debutYear
+    FROM artists
+`;
     let params = [];
 
     if (country) {
@@ -17,7 +24,13 @@ export async function getAllArtists(country) {
 
 export async function getArtistById(id) {
     const [artists] = await db.query(
-        'SELECT * FROM artists WHERE id = ?',
+        `SELECT
+        id,
+        name,
+        country,
+        debut_year AS debutYear
+    FROM artists
+    WHERE id = ?`,
         [id]
     );
 
