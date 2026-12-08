@@ -1,5 +1,6 @@
 import { artistRoutes } from './artist-routes.js';
 import { albumRoutes } from './album-routes.js';
+import { authRoutes } from './auth-routes.js';
 
 export function router(request, response) {
     const artistRouteFound = artistRoutes(request, response);
@@ -11,6 +12,12 @@ export function router(request, response) {
     const albumRouteFound = albumRoutes(request, response);
 
     if (albumRouteFound) {
+        return;
+    }
+
+    const authRouteFound = authRoutes(request, response);
+
+    if (authRouteFound) {
         return;
     }
 
