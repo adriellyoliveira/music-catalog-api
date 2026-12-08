@@ -159,14 +159,9 @@ export async function editArtist(request, response, id) {
             return;
         }
 
-        const affectedRows = await updateArtist(
-            id,
-            name,
-            country,
-            debutYear
-        );
+        const existingArtist = await getArtistById(id);
 
-        if (affectedRows === 0) {
+        if (!existingArtist) {
             response.writeHead(404, {
                 'Content-Type': 'application/json; charset=utf-8'
             });
@@ -177,6 +172,8 @@ export async function editArtist(request, response, id) {
 
             return;
         }
+
+        await updateArtist(id, name, country, debutYear);
 
         const artist = await getArtistById(id);
 
