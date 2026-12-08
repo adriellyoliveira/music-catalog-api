@@ -1,0 +1,67 @@
+import db from '../config/db.js';
+
+export async function getAllAlbums() {
+    const [albums] = await db.query(`
+        SELECT
+            albums.id,
+            albums.title,
+            albums.release_date,
+            albums.album_type,
+            albums.artist_id,
+            artists.name AS artist_name
+        FROM albums
+        INNER JOIN artists
+            ON albums.artist_id = artists.id
+    `);
+
+    return albums;
+}
+
+
+export async function getAlbumById(id) {
+    const [albums] = await db.query(`
+        SELECT
+            albums.id,
+            albums.title,
+            albums.release_date,
+            albums.album_type,
+            albums.artist_id,
+            artists.name AS artist_name
+        FROM albums
+        INNER JOIN artists
+            ON albums.artist_id = artists.id
+        WHERE albums.id = ?
+    `, [id]);
+
+    return albums[0];
+}
+
+
+export async function createAlbum(title, releaseDate, albumType, artistId) {
+    const [result] = await db.query(
+        'INSERT INTO albums (title, release_date, album_type, artist_id) VALUES (?, ?, ?, ?)',
+        [title, releaseDate, albumType, artistId]
+    );
+
+    return result.insertId;
+}
+
+
+export async function updateAlbum(id, title, releaseDate, albumType, artistId) {
+    const [result] = await db.query(
+        'UPDATE albums SET title = ?, release_date = ?, album_type = ?, artist_id = ? WHERE id = ?',
+        [title, releaseDate, albumType, artistId, id]
+    );
+
+    return result.affectedRows;
+}
+
+
+export async function deleteAlbum(id) {
+    const [result] = await db.query(
+        'DELETE FROM albums WHERE id = ?',
+        [id]
+    );
+
+    return result.affectedRows;
+}
