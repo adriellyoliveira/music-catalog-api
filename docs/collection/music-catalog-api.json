@@ -2,7 +2,7 @@
     "clientName": "Thunder Client",
     "collectionName": "Music Catalog API",
     "collectionId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
-    "dateExported": "2026-12-08T22:07:59.092Z",
+    "dateExported": "2026-12-08T22:26:02.827Z",
     "version": "1.4",
     "folders": [
         {
@@ -168,7 +168,7 @@
             "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
             "containerId": "8feed494-6685-4e6a-b379-ff849cca6468",
             "name": "Delete Artist",
-            "url": "{{baseUrl}}/artists/11",
+            "url": "{{baseUrl}}/artists/7",
             "method": "DELETE",
             "sortNum": 90000,
             "created": "2026-12-08T20:48:40.984Z",
@@ -324,7 +324,7 @@
             "colId": "9ca86c99-d2ad-4a5f-b868-4dc0c2fa1595",
             "containerId": "44e8640d-7348-4a08-bc0c-36b4de92ef57",
             "name": "Delete Album",
-            "url": "{{baseUrl}}/albums/4",
+            "url": "{{baseUrl}}/albums/12",
             "method": "DELETE",
             "sortNum": 180000,
             "created": "2026-12-08T21:01:49.533Z",
@@ -483,5 +483,5 @@
             "headers": []
         }
     ],
-    "ref": "ViaOqFsgRaBB-IU8YF9Nda4-pOq0fKFErV-wBEusul6OeCHYjAU-6E0WBHWCSsiHevx8vIH0chJwJVqvs4appA"
+    "ref": "ViaOqFsgRaBB-IU8YF9Nda4-pOq0fKFErV-wBEusul4-kaXH29ZAkT4TQj5HKGBCI3_etbszRW8wGebPbqNqkA"
 }
