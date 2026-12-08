@@ -23,10 +23,19 @@ export async function artistRoutes(request, response) {
     }
 
 
-    if (method === 'GET' && /^\/artists\/\d+$/.test(pathname)) {
-        const id = Number(pathname.split('/')[2]);
+    if (method === 'PUT' && /^\/artists\/\d+$/.test(pathname)) {
+        const isAuthenticated = await authenticate(request, response);
 
-        showArtist(request, response, id);
+        if (!isAuthenticated) {
+            return true;
+        }
+
+        if (!authorizeAdmin(request, response)) {
+            return true;
+        }
+
+        const id = Number(pathname.split('/')[2]);
+        editArtist(request, response, id);
         return true;
     }
 
@@ -56,8 +65,17 @@ export async function artistRoutes(request, response) {
 
 
     if (method === 'DELETE' && /^\/artists\/\d+$/.test(pathname)) {
-        const id = Number(pathname.split('/')[2]);
+        const isAuthenticated = await authenticate(request, response);
 
+        if (!isAuthenticated) {
+            return true;
+        }
+
+        if (!authorizeAdmin(request, response)) {
+            return true;
+        }
+
+        const id = Number(pathname.split('/')[2]);
         removeArtist(request, response, id);
         return true;
     }
