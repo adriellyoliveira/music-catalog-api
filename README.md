@@ -72,7 +72,7 @@ As credenciais são carregadas por meio do `dotenv`, evitando que informações 
 ### 5. Iniciar o servidor
 
 ```bash
-node src/server.js
+npm run dev
 ```
 
 Por padrão, a API estará disponível em:
