@@ -1,7 +1,7 @@
 import db from '../config/db.js';
 
 export async function getAllAlbums() {
-    const [albums] = await db.query(`
+    const [albums] = await db.execute(`
         SELECT
             albums.id,
             albums.title,
@@ -19,7 +19,7 @@ export async function getAllAlbums() {
 
 
 export async function getAlbumById(id) {
-    const [albums] = await db.query(`
+    const [albums] = await db.execute(`
         SELECT
             albums.id,
             albums.title,
@@ -38,7 +38,7 @@ export async function getAlbumById(id) {
 
 
 export async function createAlbum(title, releaseDate, albumType, artistId) {
-    const [result] = await db.query(
+    const [result] = await db.execute(
         'INSERT INTO albums (title, release_date, album_type, artist_id) VALUES (?, ?, ?, ?)',
         [title, releaseDate, albumType, artistId]
     );
@@ -48,7 +48,7 @@ export async function createAlbum(title, releaseDate, albumType, artistId) {
 
 
 export async function updateAlbum(id, title, releaseDate, albumType, artistId) {
-    const [result] = await db.query(
+    const [result] = await db.execute(
         'UPDATE albums SET title = ?, release_date = ?, album_type = ?, artist_id = ? WHERE id = ?',
         [title, releaseDate, albumType, artistId, id]
     );
@@ -58,7 +58,7 @@ export async function updateAlbum(id, title, releaseDate, albumType, artistId) {
 
 
 export async function deleteAlbum(id) {
-    const [result] = await db.query(
+    const [result] = await db.execute(
         'DELETE FROM albums WHERE id = ?',
         [id]
     );

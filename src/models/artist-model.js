@@ -16,14 +16,14 @@ export async function getAllArtists(country) {
         params.push(country);
     }
 
-    const [artists] = await db.query(query, params);
+    const [artists] = await db.execute(query, params);
 
     return artists;
 }
 
 
 export async function getArtistById(id) {
-    const [artists] = await db.query(
+    const [artists] = await db.execute(
         `SELECT
         id,
         name,
@@ -39,7 +39,7 @@ export async function getArtistById(id) {
 
 
 export async function createArtist(name, country, debutYear) {
-    const [result] = await db.query(
+    const [result] = await db.execute(
         'INSERT INTO artists (name, country, debut_year) VALUES (?, ?, ?)',
         [name, country ?? null, debutYear ?? null]
     );
@@ -49,7 +49,7 @@ export async function createArtist(name, country, debutYear) {
 
 
 export async function updateArtist(id, name, country, debutYear) {
-    const [result] = await db.query(
+    const [result] = await db.execute(
         'UPDATE artists SET name = ?, country = ?, debut_year = ? WHERE id = ?',
         [name, country ?? null, debutYear ?? null, id]
     );
@@ -59,7 +59,7 @@ export async function updateArtist(id, name, country, debutYear) {
 
 
 export async function deleteArtist(id) {
-    const [result] = await db.query(
+    const [result] = await db.execute(
         'DELETE FROM artists WHERE id = ?',
         [id]
     );

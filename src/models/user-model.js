@@ -1,7 +1,7 @@
 import db from '../config/db.js';
 
 export async function createUser(name, email, passwordHash) {
-    const [result] = await db.query(
+    const [result] = await db.execute(
         'INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)',
         [name, email, passwordHash]
     );
@@ -10,7 +10,7 @@ export async function createUser(name, email, passwordHash) {
 }
 
 export async function getUserByEmail(email) {
-    const [users] = await db.query(
+    const [users] = await db.execute(
         'SELECT id, name, email, password_hash, role FROM users WHERE email = ?',
         [email]
     );
@@ -19,7 +19,7 @@ export async function getUserByEmail(email) {
 }
 
 export async function getUserById(id) {
-    const [users] = await db.query(
+    const [users] = await db.execute(
         'SELECT id, name, email, role FROM users WHERE id = ?',
         [id]
     );

@@ -1,7 +1,7 @@
 import db from '../config/db.js';
 
 export async function createSession(tokenHash, expiresAt, userId) {
-    const [result] = await db.query(
+    const [result] = await db.execute(
         'INSERT INTO sessions (token_hash, expires_at, user_id) VALUES (?, ?, ?)',
         [tokenHash, expiresAt, userId]
     );
@@ -11,7 +11,7 @@ export async function createSession(tokenHash, expiresAt, userId) {
 
 
 export async function getSessionByTokenHash(tokenHash) {
-    const [sessions] = await db.query(
+    const [sessions] = await db.execute(
         `SELECT
             sessions.id,
             sessions.token_hash,
@@ -31,7 +31,7 @@ export async function getSessionByTokenHash(tokenHash) {
 
 
 export async function deleteSessionByTokenHash(tokenHash) {
-    const [result] = await db.query(
+    const [result] = await db.execute(
         'DELETE FROM sessions WHERE token_hash = ?',
         [tokenHash]
     );
